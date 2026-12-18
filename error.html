@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-card text-center">
+  <div class="display-4 fw-bold text-primary">{{ code }}</div>
+  <p class="text-muted my-3">{{ message }}</p>
+  <a class="btn btn-primary" href="{{ url_for('index') }}"><i class="bi bi-house"></i> Back to home</a>
+</div></div>
+{% endblock %}

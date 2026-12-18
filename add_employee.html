@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Add Employee{% endblock %}
+{% block heading %}Add New Employee{% endblock %}
+{% block content %}
+<div class="card panel"><div class="card-body p-4">
+  {% set action = url_for('add_employee') %}{% set submit_label = 'Save Employee' %}
+  {% include "_employee_form.html" %}
+</div></div>
+{% endblock %}

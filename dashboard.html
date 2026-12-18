@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-people"></i></div>
+    <div><div class="stat-label">Total Employees</div><div class="stat-value">{{ stats.total }}</div></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-icon bg-success-subtle text-success"><i class="bi bi-diagram-3"></i></div>
+    <div><div class="stat-label">Departments</div><div class="stat-value">{{ stats.departments }}</div></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-cash-stack"></i></div>
+    <div><div class="stat-label">Monthly Payroll</div><div class="stat-value stat-small">{{ stats.payroll|money }}</div></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-icon bg-info-subtle text-info"><i class="bi bi-graph-up"></i></div>
+    <div><div class="stat-label">Average Salary</div><div class="stat-value stat-small">{{ stats.avg_salary|money }}</div></div></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card panel h-100">
+      <div class="card-header">Employees by Department</div>
+      <div class="card-body">
+        {% for row in by_department %}
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small mb-1"><span>{{ row.department }}</span><strong>{{ row.cnt }}</strong></div>
+          <div class="progress" role="progressbar" aria-label="{{ row.department }}"><div class="progress-bar js-bar" data-width="{{ (row.cnt / biggest * 100)|round|int }}"></div></div>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">No employees yet. <a href="{{ url_for('add_employee') }}">Add the first one</a>.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card panel h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Recently Joined</span><a class="btn btn-sm btn-primary" href="{{ url_for('add_employee') }}"><i class="bi bi-plus-lg"></i> Add Employee</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Joined</th></tr></thead>
+          <tbody>
+          {% for e in recent %}
+            <tr><td><span class="badge text-bg-light">{{ e.employee_id }}</span></td><td>{{ e.name }}<div class="small text-muted">{{ e.job_position }}</div></td>
+                <td>{{ e.department }}</td><td>{{ e.joining_date|fmtdate }}</td></tr>
+          {% else %}
+            <tr><td colspan="4" class="text-center text-muted py-4">No employees yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% if errors %}
+<div class="alert alert-danger" role="alert"><strong>Please fix the following:</strong>
+  <ul class="mb-0">{% for err in errors %}<li>{{ err }}</li>{% endfor %}</ul></div>
+{% endif %}
+<form method="post" action="{{ action }}" class="needs-validation" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label for="employee_id" class="form-label">Employee ID</label>
+      <input type="text" class="form-control" id="employee_id" name="employee_id" value="{{ form.get('employee_id', '') }}" maxlength="20" pattern="[A-Za-z0-9][A-Za-z0-9\-]{1,19}" required>
+      <div class="invalid-feedback">2-20 letters, numbers or dashes.</div>
+    </div>
+    <div class="col-md-8">
+      <label for="name" class="form-label">Full Name</label>
+      <input type="text" class="form-control" id="name" name="name" value="{{ form.get('name', '') }}" minlength="2" maxlength="100" required>
+      <div class="invalid-feedback">Enter the employee's full name.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="email" class="form-label">Email Address</label>
+      <input type="email" class="form-control" id="email" name="email" value="{{ form.get('email', '') }}" maxlength="120" required>
+      <div class="invalid-feedback">Enter a valid email address.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="phone" class="form-label">Phone Number</label>
+      <input type="tel" class="form-control" id="phone" name="phone" value="{{ form.get('phone', '') }}" maxlength="20" pattern="\+?[0-9][0-9 ()\-]{5,18}[0-9]" required>
+      <div class="invalid-feedback">Enter a valid phone number (7-20 digits).</div>
+    </div>
+    <div class="col-md-6">
+      <label for="department" class="form-label">Department</label>
+      <select class="form-select" id="department" name="department" required>
+        <option value="">Select department</option>
+        {% for d in departments %}<option value="{{ d }}" {{ 'selected' if form.get('department') == d }}>{{ d }}</option>{% endfor %}
+      </select>
+      <div class="invalid-feedback">Please select a department.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="job_position" class="form-label">Job Position</label>
+      <input type="text" class="form-control" id="job_position" name="job_position" value="{{ form.get('job_position', '') }}" minlength="2" maxlength="100" required>
+      <div class="invalid-feedback">Enter the job position.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="salary" class="form-label">Salary</label>
+      <input type="number" class="form-control" id="salary" name="salary" value="{{ form.get('salary', '') }}" min="0" max="99999999.99" step="0.01" required>
+      <div class="invalid-feedback">Enter a salary between 0 and 99,999,999.99.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="joining_date" class="form-label">Joining Date</label>
+      <input type="date" class="form-control" id="joining_date" name="joining_date" value="{{ form.get('joining_date', '') }}" min="1970-01-01" required>
+      <div class="invalid-feedback">Choose the joining date.</div>
+    </div>
+  </div>
+  <div class="mt-4 d-flex gap-2">
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> {{ submit_label }}</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('employees') }}">Cancel</a>
+  </div>
+</form>
